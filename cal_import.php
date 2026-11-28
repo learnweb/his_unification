@@ -26,7 +26,11 @@
 require_once('../../config.php');
 require_once('cal_lib.php');
 require_login();
-$back = required_param('back', PARAM_RAW);
+$back = required_param('back', PARAM_LOCALURL);
+if (empty($back)) {
+    // Fall back to the calendar management page if the back parameter is not a valid local URL.
+    $back = '/calendar/manage.php';
+}
 $url = new moodle_url('/local/lsf_unification/cal_import.php');
 $url->param('back', $back);
 $PAGE->set_url($url);
